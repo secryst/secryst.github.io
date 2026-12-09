@@ -1,0 +1,34 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    date?: string | Date;
+    description?: string;
+    authors?: string[];
+  };
+}
+
+const { frontmatter } = Astro.props;
+const formattedDate = frontmatter.date
+  ? new Date(frontmatter.date).toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+  : null;
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <div class="wrap" style="padding-top: 2.5rem; padding-bottom: 5rem;">
+    <main class="page">
+      <p class="page-eyebrow">
+        <a href="/blog/">Blog</a>{formattedDate ? ` · ${formattedDate}` : ''}{frontmatter.authors?.length ? ` · ${frontmatter.authors.join(', ')}` : ''}
+      </p>
+      <h1>{frontmatter.title}</h1>
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

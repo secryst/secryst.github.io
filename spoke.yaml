@@ -1,0 +1,5 @@
+id: secryst
+name: Secryst
+base: https://www.secryst.org
+contentDir: src/pages/blog
+outDir: dist/news-data
