@@ -86,7 +86,40 @@ describe("NewsML-G2 spoke emission", () => {
       );
     }
 
-    // 5. Re-emitting produces byte-identical output (determinism)
+    // 5. Issue #11 acceptance criteria:
+    //    a) Internal network-membership post is gone from site and feed
+    assert.ok(
+      !posts.some((p) => p.id.includes("spoke-feed")),
+      "internal spoke-feed post must not exist in src/pages/blog",
+    );
+    assert.ok(!feedXml.includes("spoke-feed"), "internal spoke-feed post must not appear in feed");
+    assert.ok(!listingHtml.includes("spoke-feed"), "internal spoke-feed post must not appear in /blog");
+
+    //    b) Feed's headline item is the product launch post
+    assert.ok(
+      feedXml.includes('<link rel="irel:canonical" href="https://www.secryst.org/blog/2026-12-09-introducing-secryst"/>'),
+      "expected product launch post canonical link in feed",
+    );
+    assert.ok(
+      feedXml.includes("<headline>Secryst: recovering the pronunciation a script withholds</headline>"),
+      "expected product launch headline in feed",
+    );
+
+    //    c) /blog listing and launch post page show real product content
+    assert.ok(
+      listingHtml.includes("Secryst: recovering the pronunciation a script withholds"),
+      "expected product launch title on /blog",
+    );
+    const launchPageHtml = readFileSync(
+      join("dist", "blog", "2026-12-09-introducing-secryst", "index.html"),
+      "utf8",
+    );
+    assert.ok(
+      launchPageHtml.includes("gem install secryst"),
+      "expected availability / installation details in built launch post",
+    );
+
+    // 6. Re-emitting produces byte-identical output (determinism)
     const beforeFiles = walkFiles(OUT_DIR);
     const beforeBytes = new Map(beforeFiles.map((f) => [f, readFileSync(f)]));
 
