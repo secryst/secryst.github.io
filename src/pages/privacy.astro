@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy policy for secryst.org — a static documentation site with no analytics, no tracking cookies, and no telemetry."
+>
+  <div class="wrap" style="padding-top: 2.5rem; padding-bottom: 5rem;">
+    <main class="page">
+      <p class="page-eyebrow">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p><strong>secryst</strong> is an open source project of <a href="https://www.ribose.com" rel="noreferrer">Ribose</a>. This privacy policy applies to the <code>secryst.org</code> documentation website.</p>
+
+      <div class="sec">
+        <h2>No tracking or analytics</h2>
+        <p>This website is a static site. It does not use third-party analytics, advertising trackers, or behavioral profiling scripts, and it does not set tracking cookies.</p>
+      </div>
+
+      <div class="sec">
+        <h2>Local preferences</h2>
+        <p>If you toggle the light/dark color theme, your preference is stored locally in your browser&rsquo;s <code>localStorage</code> under the key <code>secryst-theme</code>. This value never leaves your device.</p>
+      </div>
+
+      <div class="sec">
+        <h2>Hosting &amp; server logs</h2>
+        <p>This site is hosted on <a href="https://pages.github.com/" rel="noreferrer">GitHub Pages</a>. When you visit, GitHub may collect standard technical request metadata (such as IP address, user agent, and timestamp) in accordance with the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub Privacy Statement</a>.</p>
+      </div>
+
+      <div class="sec">
+        <h2>Software &amp; runtimes</h2>
+        <p>The secryst runtimes (Ruby, Python, and TypeScript) execute locally in-process with no telemetry. Model artifacts are fetched directly from their configured index (such as GitHub Releases) and verified locally by SHA-256.</p>
+      </div>
+
+      <div class="sec">
+        <h2>Contact</h2>
+        <p>Questions about this policy can be raised on <a href="https://github.com/secryst" rel="noreferrer">GitHub under the secryst organization</a> or via <a href="https://www.ribose.com" rel="noreferrer">Ribose</a>.</p>
+      </div>
+    </main>
+  </div>
+</BaseLayout>
